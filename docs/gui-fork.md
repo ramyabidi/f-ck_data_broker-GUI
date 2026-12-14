@@ -41,6 +41,12 @@ dark/light palette, color-coded dashboard metrics, responsive action grids, and
 a collapsible live activity log. Data tables retain horizontal scrolling when
 the window is narrow.
 
+On Windows, recreate the README screenshots from the live application with:
+
+```text
+python -m fuck_data_brokers.gui_launcher --capture-screenshots docs/screenshots
+```
+
 This is not a WinUI 3 / Windows App SDK program. Tkinter does not provide WinUI
 controls, Acrylic surfaces, NavigationView, or WinUI animations, and this fork
 does not claim those native framework features. The native Windows styling is

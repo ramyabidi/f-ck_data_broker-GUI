@@ -7,9 +7,15 @@ An independent desktop GUI fork created and maintained by **ramyabidi**, built o
 
 ## Screenshots
 
+The screenshots below are captures of the running desktop application.
+
 ![Desktop dashboard](docs/screenshots/dashboard.png)
 
+*Dashboard with the dark Windows 11-inspired theme.*
+
 ![Settings and appearance](docs/screenshots/settings.png)
+
+*Settings page with theme and local request-profile controls.*
 
 [![Tests](https://github.com/ramyabidi/f-ck_data_broker-GUI/actions/workflows/tests.yml/badge.svg)](https://github.com/ramyabidi/f-ck_data_broker-GUI/actions/workflows/tests.yml)
 [![Stars](https://img.shields.io/github/stars/ramyabidi/f-ck_data_broker-GUI?style=flat)](https://github.com/ramyabidi/f-ck_data_broker-GUI/stargazers)

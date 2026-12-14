@@ -3,9 +3,12 @@
 import json
 import os
 import queue
+import struct
 import threading
 import tkinter as tk
 import webbrowser
+import zlib
+import binascii
 from pathlib import Path
 from tkinter import (
     filedialog, font as tkfont, messagebox as native_messagebox,
@@ -152,8 +155,9 @@ class DesktopApp:
         'About': 'Project background and development credits.',
     }
 
-    def __init__(self, root):
+    def __init__(self, root, screenshot_dir=None):
         self.root = root
+        self.screenshot_dir = screenshot_dir
         self.backend = Backend()
         self.font_family = self._choose_font()
         self.events = queue.Queue()
@@ -195,10 +199,128 @@ class DesktopApp:
         self._poll()
         self._watch_system_theme()
         self.show_page('Dashboard')
+        if self.screenshot_dir:
+            self.root.after(800, self._capture_screenshots)
 
     def _choose_font(self):
         available = set(tkfont.families(self.root))
         return next((family for family in FONT_CANDIDATES if family in available), 'TkDefaultFont')
+
+    def _capture_screenshots(self):
+        if os.name != 'nt':
+            self.root.destroy()
+            return
+        output = Path(self.screenshot_dir)
+        output.mkdir(parents=True, exist_ok=True)
+        pages = ('Dashboard', 'Settings')
+        captures = iter(pages)
+
+        def capture_next():
+            try:
+                page = next(captures)
+            except StopIteration:
+                self.root.destroy()
+                return
+            self.show_page(page)
+            self.root.lift()
+            self.root.attributes('-topmost', True)
+            self.root.update_idletasks()
+            self.root.after(350, lambda: capture_page(page))
+
+        def capture_page(page):
+            filename = 'dashboard.png' if page == 'Dashboard' else 'settings.png'
+            try:
+                if page == 'Settings':
+                    demo_profile = {
+                        'name': 'Alex Morgan',
+                        'email': 'alex.morgan@example.com',
+                        'email2': '',
+                        'alias_domain': '',
+                        'city': '',
+                        'region': '',
+                        'country': '',
+                    }
+                    for key, value in demo_profile.items():
+                        if key in self.profile_vars:
+                            self.profile_vars[key].set(value)
+                    if hasattr(self, 'profile_place'):
+                        self.profile_place.set('')
+                    self.root.update_idletasks()
+                self._capture_window_png(output / filename)
+            finally:
+                self.root.attributes('-topmost', False)
+                self.root.after(100, capture_next)
+
+        capture_next()
+
+    def _capture_window_png(self, path):
+        if os.name != 'nt':
+            return
+        import ctypes
+        from ctypes import wintypes
+
+        class RECT(ctypes.Structure):
+            _fields_ = [('left', wintypes.LONG), ('top', wintypes.LONG),
+                        ('right', wintypes.LONG), ('bottom', wintypes.LONG)]
+
+        class BITMAPINFOHEADER(ctypes.Structure):
+            _fields_ = [('biSize', wintypes.DWORD), ('biWidth', wintypes.LONG),
+                        ('biHeight', wintypes.LONG), ('biPlanes', wintypes.WORD),
+                        ('biBitCount', wintypes.WORD), ('biCompression', wintypes.DWORD),
+                        ('biSizeImage', wintypes.DWORD), ('biXPelsPerMeter', wintypes.LONG),
+                        ('biYPelsPerMeter', wintypes.LONG), ('biClrUsed', wintypes.DWORD),
+                        ('biClrImportant', wintypes.DWORD)]
+
+        class BITMAPINFO(ctypes.Structure):
+            _fields_ = [('bmiHeader', BITMAPINFOHEADER), ('bmiColors', wintypes.DWORD * 3)]
+
+        frame = self.root.tk.call('wm', 'frame', self.root._w)
+        hwnd = wintypes.HWND(int(str(frame), 0))
+        rect = RECT()
+        ctypes.windll.user32.GetWindowRect(hwnd, ctypes.byref(rect))
+        width = rect.right - rect.left
+        height = rect.bottom - rect.top
+        screen_dc = ctypes.windll.user32.GetDC(0)
+        memory_dc = ctypes.windll.gdi32.CreateCompatibleDC(screen_dc)
+        bitmap = ctypes.windll.gdi32.CreateCompatibleBitmap(screen_dc, width, height)
+        old_bitmap = ctypes.windll.gdi32.SelectObject(memory_dc, bitmap)
+        ctypes.windll.user32.PrintWindow(hwnd, memory_dc, 0)
+
+        bmi = BITMAPINFO()
+        ctypes.memset(ctypes.byref(bmi), 0, ctypes.sizeof(bmi))
+        bmi.bmiHeader.biSize = ctypes.sizeof(BITMAPINFOHEADER)
+        bmi.bmiHeader.biWidth = width
+        bmi.bmiHeader.biHeight = -height
+        bmi.bmiHeader.biPlanes = 1
+        bmi.bmiHeader.biBitCount = 32
+        bmi.bmiHeader.biCompression = 0
+        buffer = (ctypes.c_ubyte * (width * height * 4))()
+        ctypes.windll.gdi32.GetDIBits(memory_dc, bitmap, 0, height, buffer,
+                                      ctypes.byref(bmi), 0)
+
+        def png_chunk(kind, data):
+            return (struct.pack('>I', len(data)) + kind + data +
+                    struct.pack('>I', binascii.crc32(kind + data) & 0xffffffff))
+
+        raw = bytearray()
+        row_size = width * 4
+        for y in range(height):
+            raw.append(0)
+            row = bytes(buffer[y * row_size:(y + 1) * row_size])
+            raw.extend(b''.join(
+                bytes((row[x + 2], row[x + 1], row[x]))
+                for x in range(0, row_size, 4)
+            ))
+        png = (b'\x89PNG\r\n\x1a\n' +
+               png_chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 2, 0, 0, 0)) +
+               png_chunk(b'IDAT', zlib.compress(bytes(raw), 9)) +
+               png_chunk(b'IEND', b''))
+        path.write_bytes(png)
+
+        ctypes.windll.gdi32.SelectObject(memory_dc, old_bitmap)
+        ctypes.windll.gdi32.DeleteObject(bitmap)
+        ctypes.windll.gdi32.DeleteDC(memory_dc)
+        ctypes.windll.user32.ReleaseDC(0, screen_dc)
 
     def _release_dialog_dispatcher(self, event):
         if event.widget is self.root and messagebox.app is self:
@@ -2054,9 +2176,9 @@ def person_day(stamp):
     return clock.day(stamp)
 
 
-def main():
+def main(screenshot_dir=None):
     root = tk.Tk()
-    DesktopApp(root)
+    DesktopApp(root, screenshot_dir=screenshot_dir)
     root.mainloop()
     return 0
 

@@ -10,7 +10,12 @@ def main():
         print('The desktop app needs a Python installation with Tkinter: ' + str(problem), file=sys.stderr)
         return 1
     try:
-        return launch()
+        screenshot_dir = None
+        if '--capture-screenshots' in sys.argv:
+            index = sys.argv.index('--capture-screenshots')
+            if index + 1 < len(sys.argv):
+                screenshot_dir = sys.argv[index + 1]
+        return launch(screenshot_dir=screenshot_dir)
     except Exception as problem:
         try:
             import tkinter
