@@ -6,11 +6,12 @@ requires = ["hatchling>=1.27", "hatch-fancy-pypi-readme>=24"]
 build-backend = "hatchling.build"
 
 [project]
-name = "fuck-data-brokers"
-description = "Make data brokers delete you: legal deletion letters, form help, reply reading and chasing. No dependencies."
+name = "f-ck-data-broker-gui"
+description = "Independent desktop GUI fork of f*ck_data_brokers.py for data broker opt-out workflows."
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "The fuck_data_brokers contributors" }]
+maintainers = [{ name = "Ramy Abidi" }]
 requires-python = ">=3.8"
 dependencies = []
 keywords = ["privacy", "data brokers", "opt-out", "deletion request", "ccpa", "gdpr", "mcp"]
@@ -25,11 +26,13 @@ dynamic = ["version", "readme"]
 
 [project.scripts]
 fuck-data-brokers = "fuck_data_brokers.cli:main"
+fuck-data-brokers-gui = "fuck_data_brokers.gui_launcher:main"
+f-ck-data-broker-gui = "fuck_data_brokers.gui_launcher:main"
 
 [project.urls]
-Source = "https://github.com/gary23w/f-ck_data_brokers"
-Issues = "https://github.com/gary23w/f-ck_data_brokers/issues"
-Policy = "https://github.com/gary23w/f-ck_data_brokers/blob/main/policy.md"
+Source = "https://github.com/ramyabidi/f-ck_data_broker-GUI"
+Issues = "https://github.com/ramyabidi/f-ck_data_broker-GUI/issues"
+Policy = "https://github.com/ramyabidi/f-ck_data_broker-GUI/blob/main/policy.md"
 
 [tool.hatch.version]
 path = "src/fuck_data_brokers/__init__.py"
@@ -44,7 +47,7 @@ path = "README.md"
 
 [[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
 pattern = '\]\((?!https?://|#)([^)]+)\)'
-replacement = '](https://github.com/gary23w/f-ck_data_brokers/blob/main/\1)'
+replacement = '](https://github.com/ramyabidi/f-ck_data_broker-GUI/blob/main/\1)'
 
 # The source archive carries the launcher and the tests, so packagers (Homebrew, conda-forge) can run and check it.
 [tool.hatch.build.targets.sdist]

@@ -237,7 +237,7 @@ class DesktopApp:
             messagebox.showerror('Could not save activity history', str(problem), parent=self.root)
 
     def _build(self):
-        self.root.title('F-CK Data Brokers')
+        self.root.title('f*ck_data_broker GUI')
         self.root.geometry('1240x820')
         self.root.minsize(860, 600)
         self._set_app_icon()
@@ -254,7 +254,7 @@ class DesktopApp:
         brand_text = ttk.Frame(brand, style='Sidebar.TFrame')
         brand_text.pack(side='left', anchor='center')
         ttk.Label(brand_text, text='F*CK', style='Brand.TLabel').pack(anchor='w')
-        ttk.Label(brand_text, text='PRIVACY WORKSPACE', style='BrandSub.TLabel').pack(anchor='w', pady=(2, 0))
+        ttk.Label(brand_text, text='DATA BROKER GUI', style='BrandSub.TLabel').pack(anchor='w', pady=(2, 0))
         labels = dict(self.NAV)
         for group, pages in self.NAV_SECTIONS:
             ttk.Label(self.sidebar, text=group, style='NavGroup.TLabel').pack(
@@ -286,7 +286,7 @@ class DesktopApp:
         self.header.pack(fill='x', padx=30, pady=(24, 18))
         title_stack = ttk.Frame(self.header, style='App.TFrame')
         title_stack.pack(side='left', fill='x', expand=True)
-        ttk.Label(title_stack, text='F*CK DATA BROKERS  /  PRIVACY WORKSPACE',
+        ttk.Label(title_stack, text='F*CK_DATA_BROKER GUI  /  PRIVACY WORKSPACE',
                   style='Eyebrow.TLabel').pack(anchor='w')
         self.page_title = ttk.Label(title_stack, text='', style='Title.TLabel')
         self.page_title.pack(anchor='w', pady=(2, 0))
@@ -1837,7 +1837,7 @@ class DesktopApp:
         self._logo(hero, 64).pack(side='left', padx=(0, 18))
         identity = ttk.Frame(hero, style='CardContent.TFrame')
         identity.pack(side='left', fill='x', expand=True)
-        ttk.Label(identity, text='F-CK Data Brokers', style='CardHeading.TLabel').pack(anchor='w')
+        ttk.Label(identity, text='f*ck_data_broker GUI', style='CardHeading.TLabel').pack(anchor='w')
         ttk.Label(identity, text='Desktop privacy tools  ·  Version ' + __version__,
                   style='CardMuted.TLabel').pack(anchor='w', pady=(3, 8))
         ttk.Label(identity, text='An independent desktop GUI fork built around the original project.',

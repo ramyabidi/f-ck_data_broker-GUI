@@ -20,3 +20,7 @@ def main():
             print('Could not open a desktop window: ' + str(problem), file=sys.stderr)
             return 1
         raise
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

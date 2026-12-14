@@ -1,14 +1,29 @@
-# f*ck_data_brokers.py
+# f*ck_data_broker GUI
 
-[![Tests](https://github.com/gary23w/f-ck_data_brokers/actions/workflows/tests.yml/badge.svg)](https://github.com/gary23w/f-ck_data_brokers/actions/workflows/tests.yml)
-[![Stars](https://img.shields.io/github/stars/gary23w/f-ck_data_brokers?style=flat)](https://github.com/gary23w/f-ck_data_brokers/stargazers)
-[![Forks](https://img.shields.io/github/forks/gary23w/f-ck_data_brokers?style=flat)](https://github.com/gary23w/f-ck_data_brokers/forks)
-[![License](https://img.shields.io/github/license/gary23w/f-ck_data_brokers)](LICENSE)
-[![Last commit](https://img.shields.io/github/last-commit/gary23w/f-ck_data_brokers)](https://github.com/gary23w/f-ck_data_brokers/commits/main)
+An independent desktop GUI fork created and maintained by **ramyabidi**, built on Gary23W's open-source `f*ck_data_brokers.py` project. It brings the supported local workflows into a Windows 11-inspired desktop interface.
+
+**Original project:** [Gary23W/f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers)<br>
+**GUI fork:** [ramyabidi/f-ck_data_broker-GUI](https://github.com/ramyabidi/f-ck_data_broker-GUI) — independently developed; not affiliated with or endorsed by the original author.
+
+## Screenshots
+
+![Desktop dashboard](docs/screenshots/dashboard.png)
+
+![Settings and appearance](docs/screenshots/settings.png)
+
+[![Tests](https://github.com/ramyabidi/f-ck_data_broker-GUI/actions/workflows/tests.yml/badge.svg)](https://github.com/ramyabidi/f-ck_data_broker-GUI/actions/workflows/tests.yml)
+[![Stars](https://img.shields.io/github/stars/ramyabidi/f-ck_data_broker-GUI?style=flat)](https://github.com/ramyabidi/f-ck_data_broker-GUI/stargazers)
+[![Forks](https://img.shields.io/github/forks/ramyabidi/f-ck_data_broker-GUI?style=flat)](https://github.com/ramyabidi/f-ck_data_broker-GUI/forks)
+[![License](https://img.shields.io/github/license/ramyabidi/f-ck_data_broker-GUI)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/ramyabidi/f-ck_data_broker-GUI)](https://github.com/ramyabidi/f-ck_data_broker-GUI/commits/main)
 
 [![Join the Agent Garrett Discord](https://img.shields.io/badge/Discord-Join%20Agent%20Garrett-5865F2?logo=discord&logoColor=white)](https://agent.garrettstimpson.ca/discord)
 
 > **Free and open source, for anyone to use. By using it you accept the [policy](policy.md):** you send the letters and you are responsible for them. The people who make this tool are not responsible for how anyone uses it.
+
+## Original project background
+
+The following background and CLI documentation describe the original project by Gary23W and its contributors. The desktop GUI and its Windows styling are this fork's independent work.
 
 I remove people's data from data brokers. It is one of my main part-time jobs, and it has been a wild ride.
 
@@ -88,7 +103,7 @@ The desktop app uses Python's built-in Tkinter; it adds no runtime dependencies.
 python fuck_data_brokers.py gui
 ```
 
-After installing with pip, run `fuck-data-brokers gui` or `fuck-data-brokers-gui`.
+After installing this project with pip, run `f-ck-data-broker-gui`, `fuck-data-brokers gui`, or `fuck-data-brokers-gui`.
 Your Python installation needs Tkinter (on some Linux distributions it is a separate system package).
 From a repository download, `python -m pip install .` installs the command-line and desktop launchers. To build a wheel and source archive, install the pinned tools with `python -m pip install --require-hashes -r .github/build-requirements.txt`, then run `python -m build --no-isolation`. No standalone executable is included; the application uses the Python runtime and its platform Tkinter installation.
 
@@ -108,10 +123,10 @@ Connection settings are stored in `~/.fuck_data_brokers/gui.json` (or `%USERPROF
 **Or install it** with pip, lists included:
 
 ```
-pip install fuck-data-brokers
+python -m pip install .
 ```
 
-Then type `fuck-data-brokers` wherever this page says `python fuck_data_brokers.py`. Update with `pip install -U fuck-data-brokers`.
+Then type `fuck-data-brokers` wherever this page says `python fuck_data_brokers.py`. The GUI launcher is `f-ck-data-broker-gui` (the legacy `fuck-data-brokers-gui` command also remains available).
 
 ## Sending the letters, for free
 

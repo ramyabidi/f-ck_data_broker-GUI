@@ -1,5 +1,8 @@
 # Desktop GUI fork
 
+The application name is **f*ck_data_broker GUI**. Its GitHub repository is
+<https://github.com/ramyabidi/f-ck_data_broker-GUI>.
+
 The desktop interface is an independently developed GUI for the existing
 `f*ck_data_brokers.py` project. It calls the original local Python services and
 preserves the upstream project's licensing and attribution.
