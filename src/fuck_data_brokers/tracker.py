@@ -111,7 +111,7 @@ def held(state):
     return {item['ref']: item['broker'] for item in records.unsent(state) if state['brokers'][state['requests'][item['ref']]['broker']].get('unseen')}
 
 
-def send_all(state, limit=20, password=None):
+def send_all(state, limit=20, password=None, progress=None):
     """Send what is waiting: follow-ups first, then first letters, up to the limit. Each one is recorded the moment
     the mail server accepts it and the record is saved, so stopping half way never sends anything twice.
     An address the server refuses is a bounce, as if they had written back, and never holds up the rest."""
@@ -128,6 +128,8 @@ def send_all(state, limit=20, password=None):
             records.log(request, 'Bounced: ' + item['to'] + ' does not exist.')
             done.append(item['ref'] + ' (bounced: ' + item['to'] + ' does not exist)')
             storage.save(state)
+            if progress:
+                progress(item, True)
             return
         if item.get('message_id'):  # the last few IDs its letters went out with: a bounce that carries one is believed
             request['sent_ids'] = (request.get('sent_ids') or [])[-9:] + [item['message_id']]
@@ -137,6 +139,8 @@ def send_all(state, limit=20, password=None):
         else:
             done.extend(records.clear_mail(state, lambda m: m['ref'] == item['ref'] and m['label'] == item['label']))
         storage.save(state)
+        if progress:
+            progress(item, False)
 
     try:
         outbound.smtp_send(profile, items, password, accepted)

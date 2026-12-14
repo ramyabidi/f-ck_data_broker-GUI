@@ -30,6 +30,7 @@ COMMANDS = [
     ('auto', 'the whole routine in one command; put it on a schedule', [('--limit', dict(type=int, default=20, help='how many new letters each run (default 20)')), ('--send', dict(action='store_true', help='also send, using the app password in FDB_SMTP_PASS')), ('--inbox', dict(action='store_true', help='also read replies from your mailbox, with the same app password'))]),
     ('inbox', 'read the brokers\' replies straight from your own mailbox; it only looks', []),
     ('persona', 'be someone else for the trackers: a browser here reads a made-up person\'s favourite sites', [('action', dict(nargs='?', default='list', choices=['list', 'show', 'run', 'add', 'remove', 'template', 'status'])), ('name', dict(nargs='?', default='', help='a persona, or for "add" the file to take in')), ('--minutes', dict(type=int, default=5, help='how long a session lasts (default 5)')), ('--show', dict(action='store_true', help='keep the browser window on screen'))]),
+    ('gui', 'open the desktop application', []),
     ('update', 'which version this is, and how to get a newer one; it changes nothing itself', []),
     ('password', 'is a password of yours in a known leak? only 5 characters of its fingerprint leave your computer', []),
     ('status', 'where things stand', []), ('more', 'free official steps beyond brokers, for where you live', []), ('mcp', 'run as an MCP server for your AI', []),
@@ -59,6 +60,9 @@ def run_cli(argv=None):
             pass
     if args.command in (None, 'mcp', 'update-list'):
         return menu.menu() if not args.command else mcp_server.mcp_serve() if args.command == 'mcp' else commands.do_update_list(args)
+    if args.command == 'gui':
+        from .gui_launcher import main as gui_main
+        return gui_main()
     if args.command == 'persona':  # takes the state only to read and to record: a session is minutes of browsing
         return commands.attempt(lambda: commands.do_persona(args.action, args.name, args.minutes, args.show))
     if args.command in ('update', 'password'):  # touch no state

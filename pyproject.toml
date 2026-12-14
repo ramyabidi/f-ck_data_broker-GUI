@@ -48,7 +48,7 @@ replacement = '](https://github.com/gary23w/f-ck_data_brokers/blob/main/\1)'
 
 # The source archive carries the launcher and the tests, so packagers (Homebrew, conda-forge) can run and check it.
 [tool.hatch.build.targets.sdist]
-only-include = ["src", "tests", "fuck_data_brokers.py", "README.md", "LICENSE", "policy.md"]
+only-include = ["src", "tests", "docs", "fuck_data_brokers.py", "README.md", "LICENSE", "policy.md"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/fuck_data_brokers"]

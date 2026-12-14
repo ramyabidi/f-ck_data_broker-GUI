@@ -80,6 +80,29 @@ In menu option 2, choose a geographic region to list its brokers, or select all 
 
 Every menu item is also a command, if you prefer: `python fuck_data_brokers.py --help`.
 
+## Use the desktop app
+
+The desktop app uses Python's built-in Tkinter; it adds no runtime dependencies. Run it from a complete repository download:
+
+```
+python fuck_data_brokers.py gui
+```
+
+After installing with pip, run `fuck-data-brokers gui` or `fuck-data-brokers-gui`.
+Your Python installation needs Tkinter (on some Linux distributions it is a separate system package).
+From a repository download, `python -m pip install .` installs the command-line and desktop launchers. To build a wheel and source archive, install the pinned tools with `python -m pip install --require-hashes -r .github/build-requirements.txt`, then run `python -m build --no-isolation`. No standalone executable is included; the application uses the Python runtime and its platform Tkinter installation.
+
+On Windows, the interface uses a Windows 11-inspired Fluent palette, native title-bar styling and DWM window materials when the OS supports them. It remains a Python/Tkinter application, not a WinUI 3 application; the existing Python backend and dependency-free installation are retained. Dark mode is the default. Choose **Dark**, **Light**, or **Use Windows system setting** in Settings → Appearance.
+
+The refreshed desktop layout groups navigation into Workspace, Tools and App sections, uses color-coded status cards and accessible action grids, and keeps the live activity log collapsed until needed. Long tables can scroll horizontally on smaller windows.
+
+**Original project:** [f*ck_data_brokers.py](https://github.com/gary23w/f-ck_data_brokers), by Gary23W and its contributors.<br>
+**GUI fork:** independent GUI fork created and maintained by **ramyabidi**. This fork is not affiliated with or endorsed by the original author. See [GUI fork and Windows styling notes](docs/gui-fork.md) and the in-app About page.
+
+The app has broker search and regional filters, request and activity views, profile and connection settings, legal-letter and form preparation, reply reading, mailbox access, reminders, platform directory, persona sessions, password-leak checks and the other supported local tools. Long-running work runs in the background. Email is only sent after a separate confirmation; it uses your own SMTP server and a one-time app password. A persona session can be stopped between pages, and mail sending can be stopped between messages; the active network request itself cannot be interrupted safely.
+
+Connection settings are stored in `~/.fuck_data_brokers/gui.json` (or `%USERPROFILE%\.fuck_data_brokers\gui.json` on Windows). The app password is never stored. Profile and request history stay in the regular local state file. The GUI does not add unsupported proxy, retry, API-key, push-notification or automated web-form submission settings: forms, CAPTCHA, and account deletion remain manual. The desktop app does not currently export request history to CSV or delete the state file; use the local data folder button to manage those files yourself.
+
 `list` shows every request on one line: its reference, when it went, where it stands, the company, and the company's own number for it once a reply gives one. A follow-up or a complaint that quotes their number shows the request reached them. To share the list, `list --hide` leaves out the companies and their numbers.
 
 **Or install it** with pip, lists included:
@@ -305,7 +328,7 @@ This repository looks after itself:
 python -m unittest
 ```
 
-They use made-up people and brokers. Nothing is sent and nothing is downloaded.
+They use made-up people and brokers. Nothing is sent and nothing is downloaded. The desktop integration tests exercise profile persistence, local request creation, skip behavior and safe mail cancellation without opening a window or contacting a broker.
 
 ## License
 
